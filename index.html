@@ -6,10 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>بطاقة عدم تعرّض</title>
 <style>
-@font-face{font-family:Md;src:url(mada.ttf) format('truetype');font-weight:200 900;font-display:swap}
+@font-face{font-family:Zn;src:url(zain-regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Zn;src:url(zain-bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Zn;src:url(zain-extrabold.ttf) format('truetype');font-weight:800;font-display:swap}
 :root{--gold:#DDBE8C;--gold2:#F1DDB4;--ink:#0B0B0B;--card:#141210;--line:#2E2820;--mute:#9C8F7C}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--ink);color:var(--gold2);font-family:Md,system-ui,sans-serif}
+html,body{background:var(--ink);color:var(--gold2);font-family:Zn,system-ui,sans-serif}
 body{min-height:100vh;padding:28px 16px 40px;display:flex;justify-content:center}
 main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px}
 h1{font-size:30px;font-weight:800;color:var(--gold);text-align:center;line-height:1.3}
@@ -54,8 +56,8 @@ button:disabled{opacity:.3;cursor:default}
 const W=1860,H=2622;                 // A6 portrait at ~450 dpi
 const PW=297.64,PH=419.53;          // A6 in pt
 // name slot: between the divider and the gold «مصوّر» block
-const PX=930,PY=1410,PMAX=1560,START=156;
-const FONT='Md',COLOR='#F1DDB4';
+const PX=930,PY=1410,PMAX=1560,START=186;
+const FONT='Zn',COLOR='#F1DDB4';
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const nm=document.getElementById('nm'),btn=document.getElementById('send'),msg=document.getElementById('msg');
 const base=new Image();
@@ -117,7 +119,7 @@ btn.addEventListener('click',async()=>{
 
 Promise.all([
   new Promise((res,rej)=>{base.onload=res;base.onerror=rej;base.src='base.jpg'}),
-  document.fonts.load('800 156px '+FONT,'محمد العتيبي').catch(()=>{})
+  document.fonts.load('800 186px '+FONT,'محمد العتيبي').catch(()=>{})
 ]).then(()=>{
   ready=true;document.getElementById('wait').remove();
   const n=clean(nm.value);draw(n);btn.disabled=!n;if(n)build(n);
